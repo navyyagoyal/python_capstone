@@ -1,0 +1,9 @@
+id,name,description,category,priority,due_date,status,completed_date
+1,Complete Python assignment,Finish the lab questions,Academic,High,2026-12-05,Completed,2026-12-03
+2,Prepare for Maths test,Chapters 4-6,Academic,High,2026-12-06,Pending,
+3,Complete ML project,Train and evaluate the model,Project,Medium,2026-12-08,In Progress,
+4,Read a book,Read 30 pages,Personal,Low,2026-12-10,Pending,
+5,Revise SQL,Joins and subqueries,Academic,Medium,2026-12-07,Completed,2026-12-04
+6,Gym session,Leg day,Health,Medium,2026-12-02,Completed,2026-12-02
+7,Update portfolio site,Add latest project,Project,Low,2026-12-12,Completed,2026-12-01
+8,Plan weekend trip,Book tickets,Personal,Low,2026-12-09,Pending,
