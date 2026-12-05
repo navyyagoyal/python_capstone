@@ -1,131 +1,96 @@
-# Student Productivity Management and Analytics System
+# Productivity Management System Using Python
 
-A Python-based task management application built in **Google Colab** for
-students. It helps users organize academic, personal, and
-project-related tasks, track deadlines and priorities, and review
-productivity through reports and charts.
-
-## Project Overview
-
-The application uses a menu-driven interface inside a Google Colab
-notebook. Users can add, view, search, update, and delete tasks. Task
-records are stored in a CSV file so they can be loaded again in a later
-session when Google Drive storage is enabled.
+A Python-based productivity tracker that helps a user manage daily tasks and understand how productive they are. It stores tasks in a CSV file, analyses them with **Pandas**, and visualises the results with **Matplotlib**.
 
 ## Features
 
--   **Add tasks:** Record a task name, description, category, priority,
-    due date, and status.
--   **View tasks:** Display all saved task records.
--   **Update tasks:** Edit task details, deadlines, priority, or status.
--   **Delete tasks:** Remove a selected task after confirmation.
--   **Search tasks:** Find tasks by task name or category.
--   **CSV file storage:** Save and reload task records.
--   **Productivity report:** Calculate total, completed, pending, and
-    in-progress tasks, completion rate, category-wise counts,
-    priority-wise counts, and overdue unfinished tasks.
--   **Data visualization:** Generate charts for completion status,
-    category distribution, priority distribution, task completion over
-    time, and status distribution.
--   **Input validation and exception handling:** Handle invalid dates,
-    priorities, statuses, task IDs, menu choices, and file-reading
-    errors.
--   **Testing:** Includes automated validation and boundary checks,
-    along with a manual test plan.
+1. **Add Task**: task name, description, category, priority (High/Medium/Low), due date and status
+2. **View and Manage Tasks**: display all tasks, search, update details or status, delete tasks
+3. **Save Task Records**: tasks are stored in `tasks.csv` so they remain after the program closes
+4. **Productivity Analysis (Pandas)**: total, completed, pending and in-progress tasks, completion percentage, category-wise counts, priority distribution
+5. **Charts (Matplotlib)**:
+   - Pie chart: completed vs pending tasks
+   - Bar chart: tasks by category
+   - Bar chart: tasks by priority
+   - Line chart: task completion over time
+6. **Exception Handling**: invalid date, incorrect priority, missing task file, invalid menu choice, incorrect records in the data file
+
+## Project Phases
+
+| Phase | Work done |
+|-------|-----------|
+| 1. Planning | Task fields and program flow decided |
+| 2. Implementation | Add, update, delete, search, display; CSV storage |
+| 3. Analysis | Pandas statistics and Matplotlib charts |
+| 4. Testing | Correct and incorrect inputs tested with exception handling |
+| 5. Final Submission | Documentation, screenshots, sample data and charts |
 
 ## Technologies Used
 
--   Python
--   Google Colab
--   Pandas
--   Matplotlib
--   CSV file handling
+- Python 3
+- Pandas
+- Matplotlib
+- Google Colab / Jupyter Notebook
 
-## Getting Started
+## Files
 
-### 1. Open the notebook
+| File | Description |
+|------|-------------|
+| `Productivity_Management_System.ipynb` | Google Colab notebook (run cell by cell) |
+| `productivity_management_system.py` | Python program version |
+| `tasks.csv` | Saved task records (created on first run) |
+| `charts/` | Generated chart images |
 
-Download `Student_Productivity_Management_System.ipynb` from this
-repository and open [Google Colab](https://colab.research.google.com/).
+## How to Run
 
-In Colab, select **File → Upload notebook** and upload the `.ipynb`
-file.
+### Google Colab
+1. Go to [colab.research.google.com](https://colab.research.google.com) and choose **File > Upload notebook**.
+2. Upload `Productivity_Management_System.ipynb`.
+3. Click **Runtime > Run all**.
 
-### 2. Run the notebook
+### Python (local)
+```bash
+pip install pandas matplotlib
+python productivity_management_system.py
+```
 
-Run the cells from top to bottom.
+## Sample Output
 
-The notebook is configured to use Google Drive for persistent CSV
-storage. When prompted, authorize Google Drive access. If you prefer
-temporary Colab storage, change `USE_GOOGLE_DRIVE = True` to
-`USE_GOOGLE_DRIVE = False` in the storage setup cell.
+```
+========= PRODUCTIVITY REPORT =========
+Total Tasks      : 5
+Completed Tasks  : 2
+Pending Tasks    : 2
+In Progress      : 1
+Completion Rate  : 40%
 
-### 3. Load demonstration records
+Category-wise Tasks:
+Academic         : 3
+Project          : 1
+Personal         : 1
+=======================================
+```
 
-Run the sample-record cell if you want to use the five example tasks.
-Sample records are added only when the task table is empty; existing
-records are not intentionally replaced.
+## Sample Tasks
 
-### 4. Start the application
+| Task | Category | Priority | Deadline | Status |
+|------|----------|----------|----------|--------|
+| Complete Python assignment | Academic | High | 5 Dec | Completed |
+| Prepare for Maths test | Academic | High | 6 Dec | Pending |
+| Complete ML project | Project | Medium | 8 Dec | In Progress |
+| Read a book | Personal | Low | 10 Dec | Pending |
+| Revise SQL | Academic | Medium | 7 Dec | Completed |
 
-Run the main-menu cell. Use the numbered menu to add, view, update,
-delete, and search tasks, view the productivity report, generate charts,
-reload the CSV file, or exit.
+## Error Handling
 
-## Task Data Fields
-
-  Field               Description
-  ------------------- -------------------------------------------------------
-  `task_id`           Unique task identifier
-  `task_name`         Name of the task
-  `description`       Optional task details
-  `category`          Task category, such as Academic, Personal, or Project
-  `priority`          High, Medium, or Low
-  `due_date`          Task deadline
-  `status`            Pending, In Progress, or Completed
-  `created_date`      Date the task was added
-  `completion_date`   Date the task was marked completed
-
-## Project Workflow
-
-1.  Collect task details from the user.
-2.  Validate the entered information.
-3.  Perform the selected task-management operation.
-4.  Save the updated records in a CSV file.
-5.  Use Pandas to calculate productivity measures.
-6.  Use Matplotlib to display charts and trends.
-
-## Repository Contents
-
--   `Student_Productivity_Management_System.ipynb` --- Complete Google
-    Colab notebook containing the Python application, analysis, charts,
-    and tests.
--   `README.md` --- Project overview and instructions.
-
-The file `student_tasks.csv` is created when the application saves task
-records. If Google Drive storage is enabled, it is saved in the
-`MyDrive/Productivity_Capstone` folder.
-
-## Testing
-
-The notebook includes checks for valid dates, invalid date formats,
-impossible dates, allowed priority and status values, an empty task
-list, a 100% completion-rate boundary, and missing-file behaviour.
-
-The notebook also documents manual tests for adding, searching,
-updating, deleting, and entering an invalid menu choice. Run these tests
-in Colab and capture the actual outputs for project evidence.
-
-## Limitations
-
--   This is a single-user academic project, not a multi-user task
-    platform.
--   CSV storage is intended for a small task dataset.
--   The completion-over-time chart requires tasks with recorded
-    completion dates.
--   Google Drive persistence requires authorization in Google Colab.
+| Situation | Behaviour |
+|-----------|-----------|
+| Invalid date | Message asking for `YYYY-MM-DD` format |
+| Incorrect priority | Message listing High, Medium, Low |
+| Task file does not exist | Starts with an empty task list |
+| Invalid menu choice | Asks for a number from 1 to 8 |
+| Incorrect records in file | Bad rows are skipped with a warning |
 
 ## Author
 
-Created as a Python capstone project for student task and productivity
-management.
+Your Name | BCA (AI and Data Science)
